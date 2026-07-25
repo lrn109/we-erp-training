@@ -38,3 +38,7 @@ jobs:
 
       - name: Build all
         run: pnpm build
+
+      - name: Run tests
+        if: github.ref == 'refs/heads/feature/1-warehouse-crud-uniqueness'
+        run: cd apps/server && pnpm test
