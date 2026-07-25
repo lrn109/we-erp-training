@@ -71,6 +71,7 @@ export const getDatabaseConfig = (
     password: configService.get<string>('DB_PASSWORD', 'postgres'),
     database: configService.get<string>('DB_DATABASE', 'we_erp'),
     entities,
+    subscribers: [__dirname + '/../common/subscribers/*.subscriber{.ts,.js}'],
     migrations,
     synchronize: true, // 临时启用同步进行初始化
     logging,
@@ -85,6 +86,7 @@ const dataSourceOptions: DataSourceOptions = {
   password: process.env.DB_PASSWORD || 'postgres',
   database: process.env.DB_DATABASE || 'we_erp',
   entities: [__dirname + '/../modules/**/*.entity{.ts,.js}'],
+  subscribers: [__dirname + '/../common/subscribers/*.subscriber{.ts,.js}'],
   migrations,
   synchronize: false,
 };
