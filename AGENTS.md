@@ -310,7 +310,7 @@ This is a **desensitized training repo**, not production. The actual security su
 - **RBAC**: `@RequirePermissions(codes...)` + `PermissionsGuard`. Permission codes follow `module:action[:resource]`. `super_admin` role bypasses checks (frontend short-circuits; backend guard sees the cached permission set).
 - **TypeORM parameterized queries** — never interpolate user input into `QueryBuilder` raw strings. Use `:param` bindings.
 - **CORS**: single origin from `CORS_ORIGIN` env (default `http://localhost:5173`), `credentials: true`.
-- **Audit logging**: `audit-log.subscriber.ts` (TypeORM Subscriber) records entity changes; `LoginLogEntity` records login attempts (success/fail + reason).
+- **Audit logging**: `audit-log.subscriber.ts` (TypeORM `@EventSubscriber()`) records entity changes to stdout as `AUDIT_LOG` JSON lines for `UserEntity`, `RoleEntity`, `PermissionEntity`, `WarehouseEntity`. `LoginLogEntity` records login attempts (success/fail + reason). The subscriber requires **three wiring points to actually fire**: (1) `subscribers` glob in `database.config.ts` `getDatabaseConfig` and `dataSourceOptions` — without it TypeORM's DataSource won't recognize the subscriber class and `afterInsert`/`afterUpdate`/`afterSoftRemove` never fire; (2) `RequestIdMiddleware` registered in `AppModule.configure()` so `RequestContext` (AsyncLocalStorage) is initialized; (3) `RequestContext.setCurrentUser()` called in `JwtStrategy.validate()` so `getUserId()` returns the actor. Missing any of the three silently disables audit logging.
 - **File uploads**: routed through `UploadModule` to MinIO/S3 (see `S3_*` env). Validate MIME/extension at the boundary.
 
 ### Not yet implemented (described in `docs/fips/fip-005-security.md` as design only)
@@ -356,7 +356,7 @@ Copy `.env.example` → `.env` at repo root. `ConfigModule` loads `.env.local` f
 
 ### Database
 
-PostgreSQL 16. Entities are auto-discovered from `modules/**/*.entity{.ts,.js}`. Migrations live in `apps/server/src/migrations/` and are **hand-written**, numbered `NNN-name.ts` (currently `001`–`026`). The migration list is hardcoded in `config/database.config.ts` — when adding one, **append it to both** the `migrations` array in `getDatabaseConfig` and the `dataSourceOptions` in the same file.
+PostgreSQL 16. Entities are auto-discovered from `modules/**/*.entity{.ts,.js}`. Subscribers are auto-discovered from `common/subscribers/*.subscriber{.ts,.js}` (configured in both `getDatabaseConfig` and `dataSourceOptions`). Migrations live in `apps/server/src/migrations/` and are **hand-written**, numbered `NNN-name.ts` (currently `001`–`026`). The migration list is hardcoded in `config/database.config.ts` — when adding one, **append it to both** the `migrations` array in `getDatabaseConfig` and the `dataSourceOptions` in the same file.
 
 ⚠ `getDatabaseConfig` sets `synchronize: true` (dev convenience). The CLI DataSource (`data-source.ts`, used by `migration:run`/`revert`) correctly sets `synchronize: false`. Do not introduce schema changes that depend on `synchronize`.
 
