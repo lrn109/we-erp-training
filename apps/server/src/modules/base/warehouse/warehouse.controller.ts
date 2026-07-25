@@ -10,6 +10,7 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { JwtAuthGuard } from '../../auth/guards/jwt-auth.guard';
+import { RequirePermissions } from '../../../common/decorators/permissions.decorator';
 import { CreateWarehouseDto } from './dto/create-warehouse.dto';
 import { UpdateWarehouseDto } from './dto/update-warehouse.dto';
 import { WarehouseQueryDto } from './dto/warehouse-query.dto';
@@ -20,26 +21,31 @@ import { WarehouseService } from './warehouse.service';
 export class WarehouseController {
   constructor(private readonly warehouseService: WarehouseService) {}
 
+  @RequirePermissions('base:warehouse:view')
   @Get()
   findAll(@Query() query: WarehouseQueryDto) {
     return this.warehouseService.findAll(query);
   }
 
+  @RequirePermissions('base:warehouse:view')
   @Get(':id')
   findOne(@Param('id') id: string) {
     return this.warehouseService.findOne(id);
   }
 
+  @RequirePermissions('base:warehouse:create')
   @Post()
   create(@Body() dto: CreateWarehouseDto) {
     return this.warehouseService.create(dto);
   }
 
+  @RequirePermissions('base:warehouse:update')
   @Put(':id')
   update(@Param('id') id: string, @Body() dto: UpdateWarehouseDto) {
     return this.warehouseService.update(id, dto);
   }
 
+  @RequirePermissions('base:warehouse:delete')
   @Delete(':id')
   remove(@Param('id') id: string) {
     return this.warehouseService.remove(id);
