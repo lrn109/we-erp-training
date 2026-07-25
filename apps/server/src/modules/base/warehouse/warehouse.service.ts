@@ -74,16 +74,6 @@ export class WarehouseService {
   async update(id: string, dto: UpdateWarehouseDto) {
     const entity = await this.findOne(id);
 
-    if (dto.code && dto.code !== entity.code) {
-      const existing = await this.warehouseRepo.findOne({
-        where: { code: dto.code },
-        withDeleted: true,
-      });
-      if (existing) {
-        throw new ConflictException(`仓库编码 ${dto.code} 已存在`);
-      }
-    }
-
     Object.assign(entity, dto);
     return this.warehouseRepo.save(entity);
   }
