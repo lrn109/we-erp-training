@@ -38,18 +38,27 @@ export default function WarehouseForm({
   }, [visible, editingWarehouse, form]);
 
   const handleOk = async () => {
-    const values = await form.validateFields();
-    const payload = {
-      ...values,
-      status: values.status ? 'active' : 'inactive',
-    };
-    if (isEdit) {
-      await baseService.updateWarehouse(editingWarehouse!.id, payload);
-    } else {
-      await baseService.createWarehouse(payload);
+    try {
+      const values = await form.validateFields();
+      const payload = {
+        ...values,
+        status: values.status ? 'active' : 'inactive',
+      };
+      if (isEdit) {
+        await baseService.updateWarehouse(editingWarehouse!.id, payload);
+      } else {
+        await baseService.createWarehouse(payload);
+      }
+      message.success(isEdit ? '更新成功' : '创建成功');
+      onSuccess();
+    } catch (err: any) {
+      // Form validation errors are already shown by Ant Design; only surface API errors.
+      if (err?.errorFields?.length) {
+        return;
+      }
+      const msg = err?.response?.data?.message ?? err?.message ?? '操作失败';
+      message.error(msg);
     }
-    message.success(isEdit ? '更新成功' : '创建成功');
-    onSuccess();
   };
 
   return (
