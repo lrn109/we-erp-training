@@ -1,5 +1,7 @@
 import { Type } from 'class-transformer';
-import { IsOptional, IsInt, Min, IsString } from 'class-validator';
+import { IsOptional, IsInt, Min, IsString, IsEnum } from 'class-validator';
+
+import { WarehouseStatus } from '../warehouse.constants';
 
 export class WarehouseQueryDto {
   @Type(() => Number)
@@ -17,4 +19,12 @@ export class WarehouseQueryDto {
   @IsString()
   @IsOptional()
   keyword?: string;
+
+  @IsEnum(WarehouseStatus)
+  @IsOptional()
+  status?: WarehouseStatus;
+
+  @IsString()
+  @IsOptional()
+  code?: string;
 }
