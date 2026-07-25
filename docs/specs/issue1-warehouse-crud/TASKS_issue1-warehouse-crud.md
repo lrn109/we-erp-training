@@ -1776,13 +1776,13 @@ coverageThreshold: {
 
 | Phase | Tasks | Estimated Time | Estimated LOC | Complexity | Actual Time | Status |
 |-------|-------|----------------|---------------|------------|-------------|--------|
-| Phase 1: 授权链路修复 | 10 | 10.5h | 553 lines | MEDIUM | — | PENDING |
-| Phase 2: 数据层与契约 | 9 | 3.1h | 145 lines | LOW-MEDIUM | — | PENDING |
-| Phase 3: Service/Controller/Filter/审计 | 7 | 4h | 95 lines | LOW-MEDIUM | — | PENDING |
-| Phase 4: 前端 + 路由 | 12 | 5.5h | 142 lines | LOW-MEDIUM | — | PENDING |
-| Phase 5: 测试补齐 | 6 | 7.1h | 630 lines | MEDIUM | — | PENDING |
-| Phase 6: 验收与文档 | 5 | 5h | 20 lines | LOW-MEDIUM | — | PENDING |
-| **Total** | **49** | **~35.2h** | **~1585 lines** | **—** | **—** | **PENDING** |
+| Phase 1: 授权链路修复 | 10 | 10.5h | 553 lines | MEDIUM | ~3h | ✅ COMPLETED (Checkpoint PASSED 2026-07-25) |
+| Phase 2: 数据层与契约 | 9 | 3.1h | 145 lines | LOW-MEDIUM | — | ❌ PENDING |
+| Phase 3: Service/Controller/Filter/审计 | 7 | 4h | 95 lines | LOW-MEDIUM | — | ❌ PENDING |
+| Phase 4: 前端 + 路由 | 12 | 5.5h | 142 lines | LOW-MEDIUM | — | ❌ PENDING |
+| Phase 5: 测试补齐 | 6 | 7.1h | 630 lines | MEDIUM | — | ❌ PENDING |
+| Phase 6: 验收与文档 | 5 | 5h | 20 lines | LOW-MEDIUM | — | ❌ PENDING |
+| **Total** | **49** | **~35.2h** | **~1585 lines** | **—** | **~3h** | **10/49 (20%) COMPLETED** |
 
 **Estimated Timeline**: 约 5-7 个工作日（考虑并行 + 评审 + 缓冲）
 
