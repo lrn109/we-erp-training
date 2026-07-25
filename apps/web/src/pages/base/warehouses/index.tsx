@@ -31,6 +31,8 @@ export default function WarehouseListPage() {
           keyword: keyword || undefined,
         });
         setData(result);
+      } catch (error) {
+        message.error('加载仓库列表失败');
       } finally {
         setLoading(false);
       }
@@ -43,15 +45,19 @@ export default function WarehouseListPage() {
   }, [fetchData]);
 
   const handleDelete = async (id: string) => {
-    await baseService.deleteWarehouse(id);
-    message.success('删除成功');
-    fetchData(data.page, data.pageSize);
+    try {
+      await baseService.deleteWarehouse(id);
+      message.success('删除成功');
+      fetchData(data.page, data.pageSize);
+    } catch (error) {
+      message.error('删除失败');
+    }
   };
 
   const columns = [
     { title: '编码', dataIndex: 'code', width: 150 },
     { title: '名称', dataIndex: 'name', width: 150 },
-    { title: '联系人', dataIndex: 'contactPerson', width: 120 },
+    { title: '负责人', dataIndex: 'manager', width: 120 },
     { title: '联系电话', dataIndex: 'phone', width: 130 },
     { title: '地址', dataIndex: 'address', ellipsis: true },
     {
@@ -113,7 +119,6 @@ export default function WarehouseListPage() {
             onChange={(e) => setKeyword(e.target.value)}
             onSearch={(value) => {
               setKeyword(value);
-              fetchData(1);
             }}
             enterButton={<SearchOutlined />}
           />
