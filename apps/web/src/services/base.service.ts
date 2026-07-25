@@ -1,4 +1,5 @@
 import request from './request';
+import type { Warehouse } from '@/types/base';
 
 export function getCategories(params: { page?: number; pageSize?: number; keyword?: string }) {
   return request.get('/base/categories', { params }).then(res => res.data);
@@ -96,11 +97,11 @@ export function getWarehouse(id: string) {
   return request.get(`/base/warehouses/${id}`).then(res => res.data);
 }
 
-export function createWarehouse(data: any) {
+export function createWarehouse(data: Omit<Warehouse, 'id' | 'createdAt' | 'updatedAt'>) {
   return request.post('/base/warehouses', data).then(res => res.data);
 }
 
-export function updateWarehouse(id: string, data: any) {
+export function updateWarehouse(id: string, data: Partial<Omit<Warehouse, 'id' | 'createdAt' | 'updatedAt'>>) {
   return request.put(`/base/warehouses/${id}`, data).then(res => res.data);
 }
 
