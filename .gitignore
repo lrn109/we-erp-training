@@ -18,6 +18,12 @@ build/
 *.swo
 *~
 
+# Trae IDE
+.trae/
+
+# Spec coding docs (local only)
+docs/spec-coding/
+
 # OS
 .DS_Store
 Thumbs.db
