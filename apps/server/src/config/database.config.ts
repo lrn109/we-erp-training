@@ -26,6 +26,7 @@ import { Migration1700000000023 } from '../migrations/023-wechat-config-seeds';
 import { Migration1700000000024 } from '../migrations/024-migration-framework';
 import { FixColumnNaming025 } from '../migrations/025-fix-column-naming';
 import { FixConfigGroupNames026 } from '../migrations/026-fix-config-group-names';
+import { WarehouseRemark1700000000027 } from '../migrations/027-warehouse-remark';
 
 const migrations = [
   Migration1700000000001,
@@ -53,6 +54,7 @@ const migrations = [
   Migration1700000000024,
   FixColumnNaming025,
   FixConfigGroupNames026,
+  WarehouseRemark1700000000027,
 ];
 
 export const getDatabaseConfig = (
