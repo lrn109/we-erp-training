@@ -60,9 +60,10 @@ export interface Warehouse {
   name: string;
   code: string;
   address?: string;
-  contactPerson?: string;
+  manager?: string;
   phone?: string;
   status: string;
   remark?: string;
   createdAt: string;
+  updatedAt?: string;
 }
