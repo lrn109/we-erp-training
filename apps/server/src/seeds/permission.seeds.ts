@@ -153,6 +153,7 @@ const permissions: PermissionSeed[] = [
   { code: 'report:sales-detail:view', name: '销售明细报表', module: 'report', type: 'menu' },
   { code: 'report:sales-monthly:view', name: '月度销售报表', module: 'report', type: 'menu' },
   { code: 'report:sales-category:view', name: '销售分类报表', module: 'report', type: 'menu' },
+  { code: 'report:inventory-detail:view', name: '库存明细报表', module: 'report', type: 'menu' },
   { code: 'report:inventory-summary:view', name: '库存汇总报表', module: 'report', type: 'menu' },
   { code: 'report:flow-records:view', name: '流水记录报表', module: 'report', type: 'menu' },
   { code: 'report:receivables-analysis:view', name: '应收分析报表', module: 'report', type: 'menu' },
