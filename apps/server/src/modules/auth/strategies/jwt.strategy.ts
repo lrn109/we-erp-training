@@ -3,6 +3,7 @@ import { ConfigService } from '@nestjs/config';
 import { PassportStrategy } from '@nestjs/passport';
 import Redis from 'ioredis';
 import { ExtractJwt, Strategy } from 'passport-jwt';
+import { RequestContext } from '../../../common/context/request-context';
 import { REDIS_CLIENT } from '../../../common/redis/redis.module';
 import { JwtPayload } from '../auth.service';
 
@@ -44,6 +45,14 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
       }
     }
 
+    const currentUser = {
+      userId: payload.sub,
+      orgId: payload.org ?? null,
+      roleCode: payload.role,
+    };
+    // Populate AsyncLocalStorage so cross-cutting concerns (e.g. AuditLogSubscriber)
+    // can read the userId without relying on the request object.
+    RequestContext.setCurrentUser(currentUser);
     return {
       userId: payload.sub,
       orgId: payload.org,
