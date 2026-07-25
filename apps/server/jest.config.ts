@@ -9,6 +9,12 @@ const config: Config = {
   },
   collectCoverageFrom: ['src/**/*.(t|j)s', '!src/**/*.module.ts', '!src/main.ts'],
   coverageDirectory: './coverage',
+  coverageThreshold: {
+    './src/modules/base/warehouse/**': {
+      lines: 80,
+      branches: 70,
+    },
+  },
   testEnvironment: 'node',
   roots: ['<rootDir>/src/', '<rootDir>/test/'],
   moduleNameMapper: {
