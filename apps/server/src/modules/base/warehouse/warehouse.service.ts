@@ -4,11 +4,12 @@ import {
   ConflictException,
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository, Like } from 'typeorm';
+import { Repository } from 'typeorm';
 import { CreateWarehouseDto } from './dto/create-warehouse.dto';
 import { UpdateWarehouseDto } from './dto/update-warehouse.dto';
 import { WarehouseQueryDto } from './dto/warehouse-query.dto';
 import { WarehouseEntity } from './entities/warehouse.entity';
+import { WarehouseStatus } from './warehouse.constants';
 
 @Injectable()
 export class WarehouseService {
@@ -32,32 +33,37 @@ export class WarehouseService {
       address: dto.address,
       manager: dto.manager,
       phone: dto.phone,
-      status: dto.status ?? 'active',
+      status: dto.status ?? WarehouseStatus.ACTIVE,
+      remark: dto.remark,
     });
 
     return this.warehouseRepo.save(entity);
   }
 
   async findAll(query: WarehouseQueryDto) {
-    const { page = 1, pageSize = 10, keyword } = query;
-    const where: any[] = [];
+    const { page = 1, pageSize = 10, keyword, status, code } = query;
+    const qb = this.warehouseRepo.createQueryBuilder('w');
 
     if (keyword) {
-      where.push(
-        { name: Like(`%${keyword}%`) },
-        { code: Like(`%${keyword}%`) },
-        { manager: Like(`%${keyword}%`) },
+      qb.andWhere(
+        '(w.name ILIKE :kw OR w.code ILIKE :kw OR w.manager ILIKE :kw)',
+        { kw: `%${keyword}%` },
       );
     }
 
-    const [items, total] = await this.warehouseRepo.findAndCount({
-      where: where.length > 0 ? where : undefined,
-      skip: (page - 1) * pageSize,
-      take: pageSize,
-      order: { createdAt: 'DESC' },
-      withDeleted: false,
-    });
+    if (status) {
+      qb.andWhere('w.status = :status', { status });
+    }
 
+    if (code) {
+      qb.andWhere('w.code = :code', { code });
+    }
+
+    qb.orderBy('w.createdAt', 'DESC')
+      .skip((page - 1) * pageSize)
+      .take(pageSize);
+
+    const [items, total] = await qb.getManyAndCount();
     return { items, total, page, pageSize };
   }
 
@@ -74,7 +80,12 @@ export class WarehouseService {
   async update(id: string, dto: UpdateWarehouseDto) {
     const entity = await this.findOne(id);
 
-    Object.assign(entity, dto);
+    if (dto.name !== undefined) entity.name = dto.name;
+    if (dto.address !== undefined) entity.address = dto.address;
+    if (dto.manager !== undefined) entity.manager = dto.manager;
+    if (dto.phone !== undefined) entity.phone = dto.phone;
+    if (dto.status !== undefined) entity.status = dto.status;
+    if (dto.remark !== undefined) entity.remark = dto.remark;
     return this.warehouseRepo.save(entity);
   }
 
