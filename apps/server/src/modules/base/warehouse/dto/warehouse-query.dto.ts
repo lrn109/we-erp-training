@@ -1,6 +1,5 @@
 import { Type } from 'class-transformer';
 import { IsOptional, IsInt, Min, IsString, IsEnum } from 'class-validator';
-
 import { WarehouseStatus } from '../warehouse.constants';
 
 export class WarehouseQueryDto {

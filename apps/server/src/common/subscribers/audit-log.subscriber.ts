@@ -5,10 +5,10 @@ import {
   UpdateEvent,
   RemoveEvent,
 } from 'typeorm';
+import { WarehouseEntity } from '../../modules/base/warehouse/entities/warehouse.entity';
 import { PermissionEntity } from '../../modules/system/entities/permission.entity';
 import { RoleEntity } from '../../modules/system/entities/role.entity';
 import { UserEntity } from '../../modules/system/entities/user.entity';
-import { WarehouseEntity } from '../../modules/base/warehouse/entities/warehouse.entity';
 import { RequestContext } from '../context/request-context';
 
 type EntityConstructor = new (...args: unknown[]) => unknown;

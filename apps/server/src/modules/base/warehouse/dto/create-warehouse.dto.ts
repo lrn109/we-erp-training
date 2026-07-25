@@ -6,7 +6,6 @@ import {
   Matches,
   IsEnum,
 } from 'class-validator';
-
 import { WarehouseStatus } from '../warehouse.constants';
 
 export class CreateWarehouseDto {
