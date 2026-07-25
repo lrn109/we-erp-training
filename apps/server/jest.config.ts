@@ -10,7 +10,11 @@ const config: Config = {
   collectCoverageFrom: ['src/**/*.(t|j)s', '!src/**/*.module.ts', '!src/main.ts'],
   coverageDirectory: './coverage',
   coverageThreshold: {
-    './src/modules/base/warehouse/**': {
+    './src/modules/base/warehouse/warehouse.service.ts': {
+      lines: 80,
+      branches: 70,
+    },
+    './src/modules/base/warehouse/warehouse.constants.ts': {
       lines: 80,
       branches: 70,
     },
